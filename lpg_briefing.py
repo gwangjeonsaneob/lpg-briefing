@@ -369,7 +369,6 @@ def build_lpg_html(payload: dict) -> str:
       <h1>🔥 LPG 뉴스 브리핑</h1>
       <span id="gen-at" style="font-size:11px;color:var(--mut);"></span>
     </div>
-    <a class="back" href="https://junghh21.github.io/SNAPSHOT/">← Market Snapshot</a>
   </div>
 
   <div class="card">

@@ -329,7 +329,8 @@ def build_lpg_html(payload: dict) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LPG 브리핑 & 전남·광주 용기충전소 가격</title>
+<title>LPG 뉴스 브리핑</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
 <style>
   :root {{ --bg:#0a0e14; --panel:#121a26; --panel2:#16202e; --line:#1f2b3a; --txt:#e6edf3; --mut:#8aa0b6; --accent:#37d39a; --blue:#3aa0ff; --amber:#f5b942; }}
   * {{ box-sizing:border-box; }}
@@ -365,7 +366,7 @@ def build_lpg_html(payload: dict) -> str:
 <div class="wrap">
   <div class="top">
     <div>
-      <h1>🔥 LPG 브리핑</h1>
+      <h1>🔥 LPG 뉴스 브리핑</h1>
       <span id="gen-at" style="font-size:11px;color:var(--mut);"></span>
     </div>
     <a class="back" href="https://junghh21.github.io/SNAPSHOT/">← Market Snapshot</a>

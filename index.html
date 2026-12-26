@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LPG 뉴스 브리핑</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+<style>
+  :root { --bg:#0a0e14; --panel:#121a26; --panel2:#16202e; --line:#1f2b3a; --txt:#e6edf3; --mut:#8aa0b6; --accent:#37d39a; --blue:#3aa0ff; --amber:#f5b942; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:15px/1.55 "Inter",-apple-system,"Segoe UI","Noto Sans KR",sans-serif; }
+  .wrap { max-width:1280px; margin:0 auto; padding:22px 20px 60px; }
+  .top { display:flex; align-items:center; gap:12px; flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:14px; margin-bottom:20px; }
+  .top h1 { margin:0; font-size:20px; }
+  .back { margin-left:auto; text-decoration:none; color:var(--blue); background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:6px 12px; font-size:13px; font-weight:600; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:18px; }
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 14px; }
+  .tab { cursor:pointer; background:var(--panel2); color:var(--mut); border:1px solid var(--line); border-radius:999px; padding:5px 12px; font-size:12px; font-weight:600; }
+  .tab.active { background:var(--accent); color:#06131d; border-color:var(--accent); }
+  .grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); }
+  .item { background:#0f1620; border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .meta { display:flex; justify-content:space-between; font-size:11px; color:var(--mut); margin-bottom:5px; }
+  .badge { background:var(--panel2); border:1px solid var(--line); border-radius:4px; padding:1px 6px; color:var(--amber); font-weight:700; }
+  .item a { color:var(--txt); text-decoration:none; font-weight:600; font-size:14px; display:block; margin-bottom:6px; }
+  .item a:hover { color:var(--blue); }
+  .sum { font-size:12px; color:#9fb2c7; }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:10px; }
+  th, td { border-bottom:1px solid var(--line); padding:8px 10px; text-align:right; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--mut); font-weight:600; }
+  .dash { display:grid; gap:14px; grid-template-columns:minmax(0,1fr) 280px; align-items:start; }
+  @media (max-width:860px) { .dash { grid-template-columns:1fr; } }
+  .one-line { display:flex; align-items:center; gap:8px; padding:7px 10px; background:#0f1620; border:1px solid var(--line); border-radius:8px; text-decoration:none; color:var(--txt); font-size:13px; transition:border-color .15s, background .15s; }
+  .one-line:hover { border-color:var(--blue); background:#141e2c; }
+  .one-line .ol-txt { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; flex:1; }
+  .one-line .ol-mean { color:#8aa0b6; font-size:12px; margin-left:6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>🔥 LPG 뉴스 브리핑</h1>
+      <span id="gen-at" style="font-size:11px;color:var(--mut);"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div id="headline" style="font-size:17px;font-weight:700;margin-bottom:4px;"></div>
+    <div id="summary" style="font-size:13px;color:#9fb2c7;margin-bottom:14px;"></div>
+    <div class="dash">
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--txt);margin-bottom:8px;">📌 중요 LPG 기사 5선</div>
+        <div id="top-articles" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+      <div id="chart-box" style="background:#0f1620;border:1px solid var(--line);border-radius:10px;padding:12px 14px;"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <b style="font-size:14px;">📰 전체 필터링 기사 (<span id="art-cnt">0</span>건)</b>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="articles"></div>
+  </div>
+</div>
+<script>
+const DATA = {"generated_at": "2026-12-27 07:01", "llm": {"headline": "LPG업계, 수송용 부탄 시장 확대와 함께 발전·해외시장 다변화 가속 및 안전정책 정비", "summary": "부탄 판매부과금 면제 연장(내년 2월까지)으로 LPG차량·취사난방 수요에 보탬이 될 전망이며, 업계는 수송용 부탄 성장과 함께 발전·해외사업으로 눈을 돌리고 있다. 가스안전공사는 2027년도 안전대책협의회를 개최하고 캠핑장 CO중독 예방 등 현장 안전 캠페인을 병행하는 가운데, LPG판매협회는 공제 위탁사로 한화손해보험을 선정했다.", "top_articles": [{"index": 10, "category": "LPG 유통", "source": "에너지신문", "title": "LPG(부탄) 판매부과금 내년 2월까지 면제", "link": "https://www.energy-news.co.kr/news/articleView.html?idxno=230885", "meaning": "부탄 판매부과금 면제가 내년 2월까지 연장됨에 따라 택시 등 LPG차량 운영자와 취사·난방용 부탄 소비자의 비용 부담이 완화되어 수요 자극 효과가 기대된다."}, {"index": 11, "category": "LPG 유통", "source": "대한LPG협회", "title": "LPG업계, 발전·해외로 눈돌린다", "link": "https://www.klpg.or.kr/html/dh_board/views/5292", "meaning": "석화용 LPG 수요가 8.8% 감소하는 가운데 업계가 발전·해외시장으로 사업 방향을 전환하고 있어, 국내 LPG 유통 구조의 장기적 패러다임 변화가 감지된다."}, {"index": 12, "category": "LPG 안전", "source": "대한LPG협회", "title": "[2026 결산 - LPG 분야] 1톤 LPG트럭 안착, 용기검사비 등 지원", "link": "https://www.klpg.or.kr/html/dh_board/views/5286", "meaning": "1톤 LPG트럭이 수송용 부탄 시장을 주도하며 안착했고 용기검사비 등 정책지원 확대가 필요한 시점임을 제시하여, 소형 수송 차량 기반의 물류·유통 안전 체계 정비 방향을 보여준다."}, {"index": 6, "category": "LPG 안전", "source": "i-gas저널", "title": "가스안전公, 2026년도 안전대책협의회 개최", "link": "https://www.igasnet.com/news/articleView.html?idxno=30954", "meaning": "가스안전공사가 2027년도 가스사고 예방 종합대책을 수립하기 위한 안전대책협의회를 개최하여, LPG 관련 사고예방 정책의 전반적 틀과 우선 과제를 확정하는 데 의미가 있다."}, {"index": 8, "category": "LPG 안전", "source": "i-gas저널", "title": "가스안전公 대전광역본부·씨엔씨티에너지, 캠핑장 CO중독 예방 나서", "link": "https://www.igasnet.com/news/articleView.html?idxno=30943", "meaning": "가스안전공사와 씨엔씨티에너지가 캠핑장에서 CO경보기 보급 및 가스안전 캠페인을 실시하여, 겨울철 난방·부탄용품 사용 증가에 따른 현장 안전사고 예방 활동을 강화하고 있다."}]}, "llm_usage": [{"purpose": "기사 선별·요약", "model": "Qwen4-35B-A3B", "via": "runner"}], "opinet": {"source_url": "https://www.opinet.co.kr/user/dopcsavsel/dopCsAvselSelect.do", "region": "전남광주", "unit": "원/kg", "latest_ww": "2026125", "weeks": [{"week": "26.10.4주", "propane": 1821.94, "butane": 2106.31}, {"week": "26.11.1주", "propane": 1890.9, "butane": 2146.38}, {"week": "26.11.2주", "propane": 1890.9, "butane": 2146.38}, {"week": "26.11.3주", "propane": 1890.9, "butane": 2146.38}, {"week": "26.11.4주", "propane": 1890.9, "butane": 2146.38}, {"week": "26.12.1주", "propane": 1891.81, "butane": 2147.0}, {"week": "26.12.2주", "propane": 1891.81, "butane": 2147.0}, {"week": "26.12.3주", "propane": 1891.81, "butane": 2147.0}, {"week": "26.12.4주", "propane": 1891.81, "butane": 2147.0}, {"week": "26.12.5주", "propane": 1891.81, "butane": 2147.0}]}, "articles": [{"source": "가스신문", "category": "LPG 유통", "title": "12월 24일 입찰정보", "link": "https://www.gasnews.com/news/articleView.html?idxno=128371", "summary": "▣ 남원상록골프장 영업용 LPG 구매 발주처 : 공무원연금공단 입 찰 : 2027년 1월 4일 11:10 ▣ 2027년 양지공원 화장로용 LPG 구매(단가계약) 발주처 : 제주특별자치도 입 찰 : 2027년 1월 4일 15:00 ▣ 제주해양경찰서 관사 LPG 집단공급 및 관리 발주처 : 해양경찰청 제주지방해양경찰청 제주해양경찰서 입 찰 : 2027년 1월 5일 13:00 ▣ 2027년 수산식품산업 거점센터 LPG 구매 단가계약 발주처 : 경상남도 통영시 입 찰 ", "pub_date": "2026-12-24 13:15:00"}, {"source": "가스신문", "category": "LPG 안전", "title": "LPG판매협회, 공제사업 위탁사에 한화손해보험 선정", "link": "https://www.gasnews.com/news/articleView.html?idxno=128350", "summary": "LPG판매협회중앙회 공제위원회 관계자들이 기념사진을 찍고 있다. [가스신문 = 김재형 기자] 한국엘피가스판매협회중앙회 공제위원회(위원장 이강하)는 23일 제3차 회의를 열고 2027년 가스사고배상책임보험 공제사업 위탁수행기관으로 한화손해보험을 최종 선정했다. 가스사고배상책임보험 공제사업은 LPG판매사업자의 영업 중 발생할 수 있는 가스사고 피해를 보상하는 상호보험으로, 액화석유가스의 안전관리 및 사업법(액법) 제57조(보험가입)에 따라 사업자가 반드시 가입해야 ", "pub_date": "2026-12-23 16:20:13"}, {"source": "가스신문", "category": "LPG 안전", "title": "기후부, 에너지위원회에서 ‘커뮤니티형 분산특구’ 의결", "link": "https://www.gasnews.com/news/articleView.html?idxno=128343", "summary": "바이오자원형 분산특구 모델 구조도 [가스신문 = 양인범 기자] 기후에너지환경부(장관 김성환)가 전국의 에너지 수요 관리를 위한 ‘커뮤니티형 분산특구’를 지정했다. 기후부는 지난 22일 한국무역보험공사에서 제39차 에너지위원회를 개최해 △2026년 분산에너지특화지역(분산특구) 지정(안) △재생에너지 공급의무화제도(RPS) 개편 주요 내용(안) △에너지 수요관리 개선 방향(안) 등에 대해 논의하고 전남광주 서구 등 14개 지역이 커뮤니티형 분산특구로 지정되었다고 밝", "pub_date": "2026-12-23 13:53:00"}, {"source": "가스신문", "category": "LPG 안전", "title": "[제언] 질소 대란, 시장에만 맡겨 둘 일 아니다", "link": "https://www.gasnews.com/news/articleView.html?idxno=128335", "summary": "공기의 78%가 질소다. 공기분리장치(ASU)만 돌리면 얻을 수 있는 가스가 모자란다는 말은 업계 밖에서는 선뜻 이해하기 어렵다. 그러나 지난 8월부터 시작된 질소 공급부족은 넉 달이 지난 지금도 풀리지 않고 있다. 한때 전국의 질소·산소 공급량이 평소의 20~30% 수준까지 떨어졌고, 중소 제조현장의 저장탱크에는 잔량이 10~20%밖에 남지 않았다. 충전업체들은 여수와 울산까지 탱크로리를 내려보내야 했다. 일시적 사고가 아니라 구조의 문제다. 발단은 8월 말~", "pub_date": "2026-12-23 13:51:00"}, {"source": "가스신문", "category": "LPG 안전", "title": "당진시LPG판매협회, 홀몸 어르신 주거환경 개선 봉사", "link": "https://www.gasnews.com/news/articleView.html?idxno=128346", "summary": "당진시LPG판매협회 임상묵 회장이 봉사활동을 하고 있다. [가스신문 = 김재형 기자] 충남 당진LPG판매협회 임상묵 회장이 연말을 맞아 홀로 생활하는 어르신의 열악한 주거환경을 개선하는 봉사활동을 펼쳐 지역사회에 온기를 전했다. 당진시LPG판매협회 임상묵 회장을 비롯한 예산의 향기 회원들은 19일 충남 예산군 신택리에 거주하는 홀몸 어르신 가정을 찾아 주거환경 개선 봉사활동을 실시했다. 이번 봉사활동은 열악한 환경에서 생활하는 어르신의 사정을 전해 듣고 도움을 ", "pub_date": "2026-12-23 13:41:00"}, {"source": "i-gas저널", "category": "LPG 안전", "title": "가스안전公, 2026년도 안전대책협의회 개최", "link": "https://www.igasnet.com/news/articleView.html?idxno=30954", "summary": "한국가스안전공사(사장 박경국)는 10일 본사 대회의실에서 2027년도 가스사고 예방 종합대책 수립을 위한 안전대책협의회를 개최하였다.안전대책협의회는 가스사고 예방을 위한 안전대책을 체계적으로 추진하기 위한 의결기구로, 사장이 위원장을 맡고 있다.이번 협의회는 2026년 한 해 동안 추진한 가스사고 예방 종합대책의 성과를 점검하고, 내년도 대책의 추진 방향을 설정하는 데 초점을 뒀다.올해의 주요 성과로는 LPG 배관망시설의 굴착공사 사고를 예방하기 위한 ‘LPG ", "pub_date": "2026-12-23 16:59:41"}, {"source": "i-gas저널", "category": "LPG 유통", "title": "[Zoom In ]제주, 2035년 재생에너지 100% 시대 열린다", "link": "https://www.igasnet.com/news/articleView.html?idxno=30947", "summary": "재생에너지 중심 전력체계 구축 본격화제주도가 화석연료 의존도를 줄이고 탄소중립에 다가가는 에너지 대전환에 나선다. 특히 오는 2035년까지 현재 30% 수준인 재생에너지 비중을 100%까지 끌어올려 재생에너지 중심의 전력공급체계를 구축한다.기후에너지환경부(장관 김성환)와 제주특별자치도(도지사 위성곤)는 지난 11월 26일 헤리티크 제주스칼라홀(제주 오등동 소재)에서 ‘2035 제주 탄소중립 비전 선포식’을 개최하고 ‘탄소중립섬, 녹색문명을 선도하는 제주’ 구현을", "pub_date": "2026-12-17 09:10:00"}, {"source": "i-gas저널", "category": "LPG 안전", "title": "가스안전公 대전광역본부·씨엔씨티에너지, 캠핑장 CO중독 예방 나서", "link": "https://www.igasnet.com/news/articleView.html?idxno=30943", "summary": "한국가스안전공사 대전광역본부(본부장 이종대)는 27일 씨엔씨티에너지와 합동으로 상소오토캠핑장에서 일산화탄소(CO) 경보기 보급 및 가스안전 캠페인을 실시했다고 밝혔다.이번 캠페인은 기온 하강으로 난방기 및 가스용품 사용이 늘어남에 따라 CO중독, 부탄캔 폭발 등 캠핑장에서 발생하는 주요 가스사고를 예방하기 위해 마련됐다.한국가스안전공사에 따르면 최근 3년간(2023~2025년) 발생한 일산화탄소 중독사고는 총 16건이며, 이 중 11월부터 이듬해 3월까지 발생한", "pub_date": "2026-12-07 17:27:30"}, {"source": "투데이에너지", "category": "LPG 안전", "title": "[입찰정보] 12월 24일자", "link": "https://www.todayenergy.kr/news/articleView.html?idxno=307504", "summary": "[투데이에너지] ◆제주해양경찰서 관사 액화석유가스(LPG) 집단공급 및 관리 발주처: 해양경찰청 제주지방해양경찰청 제주해양경찰서 마감일: 2027/01/05 12:00 ◆3MW급 부유식 해상풍력시스템용 FCS 브라켓 구조설계 및 구조/피로강도 평가 발주처: (재)한국조선해양기자재연구원 마감일: 2026/12/31 10:00 ◆20MW+급 해상풍력터빈 블레이드 낙뢰방호시스템 기술 개발에 관한 IP-R&D 용역 발주처: 한국전기연구원 마감일: 2027/01/05 1", "pub_date": "2026-12-24 12:15:09"}, {"source": "에너지신문", "category": "LPG 유통", "title": "LPG(부탄) 판매부과금 내년 2월까지 면제", "link": "https://www.energy-news.co.kr/news/articleView.html?idxno=230885", "summary": "[에너지신문] 택시를 비롯한 LPG차량과 취사·난방용 연료로 사용되는 부탄 판매부과금 면제가 내년 2월까지 연장됐다. 기획예산처는 조용범 차관 주재로 제7차 부담금운용심의위원회를 서면 개최하고 올해 12월까지 한시 면제해 줬던 부탄 판매부과금을 내년 2월까지 2개월간 추가 면제하기로 의결했다.정부는 지난 7월 국제LPG가격 가운데 부탄 가격 상승에 따른 서민들과 영세자영업자의 비용 부담을 덜어주기 위해 올해말까지 한시적으로 면제 조치를 취한 바 있지만 부탄 가격", "pub_date": "2026-12-24 14:20:23"}, {"source": "대한LPG협회", "category": "LPG 유통", "title": "LPG업계, 발전·해외로 눈돌린다", "link": "https://www.klpg.or.kr/html/dh_board/views/5292", "summary": "수송용 수요 반등에도 석화용 8.8% 감소 SK가스, 북미 가스전·AI데이터센터 사업 검토 E1, LNG 발전·집단에너지·해외 공급사업 확대 서울 시내의 한 LPG충전소 모습. 사진=뉴스1 [파이낸셜뉴스]국내 액화석유가스(LPG)업계가 발전과 해외시장으로 사업 영역을 넓히고 있다. 수송용 LPG 수요가 최근 반등했지만 전기차·하이브리드차 보급 확대에 따른 장기적인 수요 감소 압력이 여전한 데다 석유화학산업 불황까지 겹치면서다. 국내 LPG 수입사인 SK가스와 E", "pub_date": "2026-12-18"}, {"source": "대한LPG협회", "category": "LPG 안전", "title": "[2026 결산 - LPG 분야] 1톤 LPG트럭 안착, 용기검사비 등 지원", "link": "https://www.klpg.or.kr/html/dh_board/views/5286", "summary": "1톤 LPG트럭이 시장에 안착하면서 수송용 부탄시장을 이끌고 있으나 추가적인 정책지원도 필요한 시점이다. [가스신문 = 김재형 기자] 2026년 LPG산업은 전동화와 도시가스·LPG배관망 확대라는 거센 구조 변화 속에서 산업의 지속 가능성과 현장 안전 체계를 동시에 시험받은 한 해였다. LPG 소형저장탱크 품질 논란을 계기로 안전밸브 분출량 산정기준 신설과 적정 재검사 수수료 논의 등 제도 정비가 속도를 냈다. 아울러 배관망 확충 과정에서의 영세 판매업계 상생 ", "pub_date": "2026-12-16"}, {"source": "대한LPG협회", "category": "LPG 일반", "title": "한화오션, 중형 가스운반선 시장 재진입…LPG 이중연료 엔진", "link": "https://www.klpg.or.kr/html/dh_board/views/5285", "summary": "4만 5천㎥급 중형 가스운반선 2척 수주 LPG·암모니아·염화비닐모노머 운송 가능 한화오션이 2004년 3만 8천㎥급 중형 가스운반선을 수주한 이래 22년 만에 중형 가스운반선 시장에 재진입한다. 한화오션 제공 한화오션이 2004년 3만 8천㎥급 중형 가스운반선을 수주한 이래 22년 만에 중형 가스운반선 시장에 재진입한다고 16일 밝혔다. 한화오션은 전날 아시아 지역 선주로부터 4만 5천㎥급 중형 가스운반선(MGC) 2척을 수주했다. 이들 선박은 거제사업장에서 ", "pub_date": "2026-12-16"}, {"source": "대한LPG협회", "category": "LPG 안전", "title": "[울릉도 르네상스] 장작불에서 LPG 배관망까지…울릉도의 에너지 혁명", "link": "https://www.klpg.or.kr/html/dh_board/views/5287", "summary": "액화석유가스(LPG) 저장소에 가스 주입을 하는 직원들과 함께한 남한권 울릉군수. /홍상표 에세이스트 천혜의 자연환경 속에서 섬이라는 한계를 극복하며 변화와 발전을 거듭해 온 울릉도. 홍상표 에세이스트의 기고 '울릉도 르네상스-과거와 현재, 그리고 미래' 코너에서는 과거 울릉도 주민들의 삶과 역사적 발자취를 되짚어보고, 교통·에너지·관광·경제·생활 인프라 등 현재 진행 중인 변화와 발전상을 조명한다. 울릉도의 어제와 오늘을 통해 더 나은 내일과 새로운 도약의 미", "pub_date": "2026-12-13"}, {"source": "대한LPG협회", "category": "LPG 안전", "title": "정부, 내년 1분기까지 LNG·LPG 할당관세 0% 유지", "link": "https://www.klpg.or.kr/html/dh_board/views/5278", "summary": "에너지 비용 부담 완화 정부는 LPG와 LNG 등에 대한 할당관세 0% 적용을 내년 1분기까지 이어가기로 했다. [가스신문 = 김재형 기자] 정부는 액화석유가스(LPG), LPG 제조용 원유와 발전용 및 도시가스용 액화천연가스(LNG)에 대한 할당관세 0% 적용을 내년 1분기까지 이어가며 에너지 비용 부담 완화에 나선다. 정부는 12월 2일 비상경제장관회의를 열고 이 같은 내용을 담은 ‘2027년 정기 탄력관세 운용계획’과 할당관세 제도개선안을 발표했다. 앞서 ", "pub_date": "2026-12-02"}, {"source": "대한LPG협회", "category": "LPG 용기", "title": "美 재생 LPG(프로판), 수송용 넘어 난방·발전시장 확대 주목", "link": "https://www.klpg.or.kr/html/dh_board/views/5277", "summary": "페이스북(으)로 기사보내기 트위터(으)로 기사보내기 카카오톡(으)로 기사보내기 네이버밴드(으)로 기사보내기 네이버블로그(으)로 기사보내기 URL복사(으)로 기사보내기 이메일(으)로 기사보내기 다른 공유 찾기 기사스크랩하기 재생 디젤·SAF 생산 확대에 공급 증가 기대…수요처 다변화 ‘과제’ ▲ 바이오연료가 저장된 용기의 모습. [에너지신문] 미국에서 재생 LPG(프로판)를 도입하는 운송기관이 등장하면서 수송용 중심의 시장이 난방과 발전 분야로 확대될 수 있을지 ", "pub_date": "2026-11-26"}, {"source": "대한LPG협회", "category": "LPG 유통", "title": "LPG 사용 비율 '제주 41.8%' 전국 최고", "link": "https://www.klpg.or.kr/html/dh_board/views/5271", "summary": "서울, 도시가스 99.6% · LPG 0% 국가데이터처 '2025 인구주택 총조사' 결과 LPG 충전소에 소형저장탱크가 용량별로 정렬해 있다./신영균 기자 [투데이에너지 신영균 기자] 지난해 기준으로 시도별 '개별 난방 방식'에서 제주 지역은 LPG 사용 비율이 41.8%로 전국 최고를 기록한 것으로 나타났다. 반면 서울은 LPG 난방 비율이 0%로 전국 최저를 기록했다. 서울은 도시가스 비율이 99.6%, 기름이 0.1%, 전기가 0.2%인 것으로 드러났다. ", "pub_date": "2026-11-26"}, {"source": "대한LPG협회", "category": "LPG 안전", "title": "LPG人 한마당 ‘제21회 LPG의 날’ 성료…유공자 22명 수상", "link": "https://www.klpg.or.kr/html/dh_board/views/5265", "summary": "국회 산업통상委 위원장표창 7점, 산업부장관표창 15점 에너지안보 차원의 LPG 역할 재조명 및 지속성장 다짐 계락 한국LPG산업협회장이 개회사를 통해 주요 에너지원으로서 LPG의 역할을 강조하며 LPG산업의 지속성장을 위한 각오를 다지고 있다. LPG산업 발전과 안전관리에 공헌한 유공자들이 수상의 영예를 안았다. [이투뉴스] LPG인들의 화합과 지속성장을 다짐하는 한마당인 ‘제21회 LPG의 날’ 행사가 24일 서울 강남구 리베라호텔에서 성황리에 개최됐다. L", "pub_date": "2026-11-24"}, {"source": "대한LPG협회", "category": "LPG 유통", "title": "[기고] LPG 화물차 보조금, 현실 맞게 부활해야", "link": "https://www.klpg.or.kr/html/dh_board/views/5263", "summary": "조인석 부산개인용달화물자동차운송사업협회 이사장 부산의 골목과 전통시장, 항만과 공단을 누비는 1t 용달 화물차는 시민의 일상을 지탱하는 작은 물류망이다. 새벽 5시, 낡은 경유 트럭의 시동을 걸고 하루 일터로 향하는 사람들이 있다. 이들의 상당수는 평균 연령 60대 중반의 1인 영세 사업자다. 평생 운전대를 잡고 생계를 이어온 이들이 지금 차량 교체라는 현실 앞에서 막막한 상황에 놓였다. 탄소중립 정책에 따라 1t 경유 화물차 생산이 중단되면서 선택지는 전기차와", "pub_date": "2026-11-19"}, {"source": "대한LPG협회", "category": "LPG 일반", "title": "HD현대·삼성重, LNG 운반선 릴레이 수주", "link": "https://www.klpg.or.kr/html/dh_board/views/5261", "summary": "HD한국조선해양, 4척 수주 삼성重 3000억대 선박 추가 국내 조선업계 양대 산맥인 HD한국조선해양과 삼성중공업이 가스운반선 수주를 추가하며 나란히 연간 수주 목표의 9부 능선을 넘어섰다. 액화천연가스(LNG)와 액화석유가스(LPG) 운반선 등 고부가 선박을 중심으로 일감을 확보하면서 4분기 호실적을 위한 순항을 이어갈 전망이다. HD현대의 조선 중간 지주사인 HD한국조선해양은 오세아니아 소재 선사와 LPG 운반선 4척에 대한 건조 계약을 체결했다고 16일 밝", "pub_date": "2026-11-16"}, {"source": "대한LPG협회", "category": "LPG 안전", "title": "[시승기] 가솔린보다 조용하고 유지비는 저렴⋯ 현대차 그랜저 LPG의 매력", "link": "https://www.klpg.or.kr/html/dh_board/views/5256", "summary": "가솔린 모델보다 조용한 주행 감각⋯ 일상 주행에서도 부족함 없는 성능 연간 2만㎞ 주행, 유류비 약 163만원 이상 절감 구매 가격도 가솔린 대비↓⋯ LPG 연료탱크로 적재 공간 줄어 현대차 그랜저 3.5 LPG 모델 전면. 김상욱 기자. 그랜저 LPG의 가장 큰 경쟁력은 정숙성과 경제성에 있었다. 실제로 운전대를 잡아보니 엔진 소음과 진동은 기대보다 잘 억제됐고, 가솔린 모델보다 저렴한 유류비는 누구나 체감할 수 있는 최고의 장점이었다. 시승차는 그랜저 3.5", "pub_date": "2026-11-12"}, {"source": "대한LPG협회", "category": "LPG 안전", "title": "휘발유·경유·LPG 유류세 인하 내년 1월말까지 연장", "link": "https://www.klpg.or.kr/html/dh_board/views/5260", "summary": "페이스북(으)로 기사보내기 트위터(으)로 기사보내기 카카오톡(으)로 기사보내기 네이버밴드(으)로 기사보내기 네이버블로그(으)로 기사보내기 URL복사(으)로 기사보내기 이메일(으)로 기사보내기 다른 공유 찾기 기사스크랩하기 재경부, 겨울철 늘어날 유류비 부담 고려 ▲ LPG자동차 충전소의 모습. [에너지신문] 중동전쟁이 장기화되는 가운데 다가오는 겨울을 맞아 국민들의 유류비 부담을 경감하기 위해 11월말 종료 예정이었던 휘발유와 경유, LPG(부탄)에 부과되는 유", "pub_date": "2026-11-11"}, {"source": "대한LPG협회", "category": "LPG 일반", "title": "“LPG로 달리는 풀 하이브리드”…르노코리아 내년 세계 최초 출시", "link": "https://www.klpg.or.kr/html/dh_board/views/5255", "summary": "LPG 직분사·듀얼모터 결합…초저공해 기준 충족 르노코리아 부산공장 전경. [사진=르노코리아] [서울경제TV=이수빈 기자] 르노코리아가 세계 최초의 LPG 풀 하이브리드 차량을 내년 국내 시장에 내놓는다. 11일 업계에 따르면 르노코리아는 LPG 직분사 엔진과 하이브리드 시스템을 결합한 모델의 양산 개발을 마무리 단계에 올렸다. 이 차량은 액체 LPG를 실린더에 직접 분사하는 LPG 직분사(LPDi) 엔진에 직병렬 듀얼 모터 방식의 하이브리드 ‘E-Tech’ 시", "pub_date": "2026-11-11"}, {"source": "대한LPG협회", "category": "LPG 안전", "title": "2027년 1톤 트럭·하이브리드 신차 출시 기대감에 LPG ‘화색’", "link": "https://www.klpg.or.kr/html/dh_board/views/5254", "summary": "LPG 1톤 트럭, 내년 상반기 세미보닛 형태로 전면 변경 전망 연료탱크 96L→108L 확대 거론…충전 편의성·주행거리 개선 기대 르노 LPG 하이브리드도 내년 출시 전망…승용차 시장 확대 주목 현대자동차 '포터 풀체인지' 테스트카 이미지(사진=오토스파이넷) [에너지플랫폼뉴스 정상필 기자] 경유 1톤 트럭 단종 이후 LPG 트럭이 소형 상용차 시장의 주력으로 자리 잡은 가운데 내년에는 차체 구조를 전면 변경한 신형 LPG 1톤 트럭과 LPG 하이브리드 승용차 ", "pub_date": "2026-11-11"}, {"source": "대한LPG협회", "category": "LPG 안전", "title": "제21회 LPG의 날 기념행사 24일 개최", "link": "https://www.klpg.or.kr/html/dh_board/views/5259", "summary": "국회 산업위원장·산업부장관 표창 업계 화합의 장으로 역할 지속 제21회 LPG의 날이 24일 리베라호텔에서 개최된다. [가스신문 = 김재형 기자] 국내 LPG산업의 발전과 업계 관계자들의 노고를 격려하기 위한 제21회 LPG의 날 기념행사가 오는 24일 개최된다. 한국LPG산업협회와 한국LPG판매협회중앙회, 대한LPG협회는 공동으로 오는 11월 24일 오전 11시 서울 강남구 리베라호텔 몽블랑홀에서 제21회 LPG의 날 기념행사를 개최한다고 밝혔다. 산업통상부가", "pub_date": "2026-11-09"}]};
+document.getElementById("gen-at").textContent = (DATA.generated_at || "") + ((DATA.llm_usage || []).length ? " · " + DATA.llm_usage.map(function (u) { return u.purpose + " " + u.model; }).join(" · ") : "");
+document.getElementById("headline").textContent = DATA.llm?.headline || "";
+document.getElementById("summary").textContent = DATA.llm?.summary || "";
+
+const topEl = document.getElementById("top-articles");
+(DATA.llm?.top_articles || []).forEach((a, idx) => {
+  const el = document.createElement(a.link ? "a" : "div");
+  el.className = "one-line";
+  if (a.link) {
+    el.href = a.link;
+    el.target = "_blank";
+    el.rel = "noopener";
+  }
+  el.title = (a.title || "") + (a.meaning ? " — " + a.meaning : "");
+  el.innerHTML = `<span class="badge" style="flex-shrink:0;">${a.category || "LPG"}</span>` +
+    `<span class="ol-txt"><b>${a.title || ""}</b><span class="ol-mean">— ${a.meaning || ""}</span></span>` +
+    `<span style="color:var(--blue);font-size:11px;flex-shrink:0;">↗</span>`;
+  topEl.appendChild(el);
+});
+
+// Compact dashboard 10-week chart inside main card
+const weeks = DATA.opinet?.weeks || [];
+const chartBox = document.getElementById("chart-box");
+if (weeks.length) {
+  const vals = weeks.flatMap(w => [w.propane, w.butane]).filter(v => typeof v === "number");
+  const minV = Math.floor((Math.min(...vals) - 10) / 10) * 10;
+  const maxV = Math.ceil((Math.max(...vals) + 10) / 10) * 10;
+  const W = 250, H = 96, padL = 34, padR = 8, padT = 10, padB = 18;
+  const xAt = i => padL + (weeks.length === 1 ? (W - padL - padR) / 2 : i * (W - padL - padR) / (weeks.length - 1));
+  const yAt = v => padT + (maxV - v) * (H - padT - padB) / Math.max(1, maxV - minV);
+  const pathFor = key => weeks.map((w, i) => w[key] != null ? `${i===0?'M':'L'}${xAt(i).toFixed(1)},${yAt(w[key]).toFixed(1)}` : "").join(" ");
+  const dotsFor = (key, col) => weeks.map((w, i) => w[key] != null ? `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(w[key]).toFixed(1)}" r="2.2" fill="${col}"><title>${w.week}: ${w[key]}원</title></circle>` : "").join("");
+  const grid = [0, 1].map(r => {
+    const v = minV + (maxV - minV) * r;
+    const y = yAt(v);
+    return `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#1f2b3a" stroke-dasharray="2,2"/><text x="${padL-4}" y="${y+3}" text-anchor="end" fill="#8aa0b6" font-size="8">${Math.round(v)}</text>`;
+  }).join("");
+  const labels = weeks.map((w, i) => (i === 0 || i === weeks.length - 1) ? `<text x="${xAt(i).toFixed(1)}" y="${H-4}" text-anchor="${i===0?'start':'end'}" fill="#8aa0b6" font-size="8">${w.week}</text>` : "").join("");
+  const lastW = weeks[weeks.length - 1] || {};
+  chartBox.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+    <b style="font-size:12px;">📊 전남·광주 10주 (원/kg)</b>
+    <a href="https://www.opinet.co.kr/user/dopcsavsel/dopCsAvselSelect.do" target="_blank" rel="noopener" style="font-size:11px;color:var(--blue);text-decoration:none;">오피넷 ↗</a>
+  </div>
+  <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
+    ${grid}${labels}
+    <path d="${pathFor('propane')}" fill="none" stroke="#37d39a" stroke-width="2"/>
+    <path d="${pathFor('butane')}" fill="none" stroke="#3aa0ff" stroke-width="2"/>
+    ${dotsFor('propane', '#37d39a')}${dotsFor('butane', '#3aa0ff')}
+  </svg>
+  <div style="display:flex;justify-content:space-between;font-size:11px;margin-top:6px;color:#9fb2c7;">
+    <span style="color:#37d39a;">● 프로판 ${lastW.propane ?? '-'}</span>
+    <span style="color:#3aa0ff;">● 부탄 ${lastW.butane ?? '-'}</span>
+  </div>`;
+}
+
+const cats = ["전체", "LPG 일반", "LPG 유통", "LPG 용기", "LPG 안전"];
+let activeCat = "전체";
+const tabsEl = document.getElementById("tabs");
+const artEl = document.getElementById("articles");
+function renderArticles() {
+  const list = (DATA.articles || []).filter(a => activeCat === "전체" || a.category === activeCat);
+  document.getElementById("art-cnt").textContent = list.length;
+  artEl.innerHTML = list.map(a => `<div class="item">
+    <div class="meta"><span>${a.source}</span><span class="badge">${a.category}</span></div>
+    <a href="${a.link}" target="_blank" rel="noopener">${a.title}</a>
+    <div class="sum">${a.summary || ""}</div>
+  </div>`).join("") || '<div class="sum">해당 카테고리의 기사가 없습니다.</div>';
+}
+cats.forEach(c => {
+  const b = document.createElement("button");
+  b.className = "tab" + (c === activeCat ? " active" : "");
+  b.textContent = c;
+  b.onclick = () => {
+    activeCat = c;
+    document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x.textContent === c));
+    renderArticles();
+  };
+  tabsEl.appendChild(b);
+});
+renderArticles();
+</script>
+</body>
+</html>

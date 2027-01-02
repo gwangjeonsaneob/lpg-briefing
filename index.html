@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LPG 뉴스 브리핑</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+<style>
+  :root { --bg:#0a0e14; --panel:#121a26; --panel2:#16202e; --line:#1f2b3a; --txt:#e6edf3; --mut:#8aa0b6; --accent:#37d39a; --blue:#3aa0ff; --amber:#f5b942; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:15px/1.55 "Inter",-apple-system,"Segoe UI","Noto Sans KR",sans-serif; }
+  .wrap { max-width:1280px; margin:0 auto; padding:22px 20px 60px; }
+  .top { display:flex; align-items:center; gap:12px; flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:14px; margin-bottom:20px; }
+  .top h1 { margin:0; font-size:20px; }
+  .back { margin-left:auto; text-decoration:none; color:var(--blue); background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:6px 12px; font-size:13px; font-weight:600; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:18px; }
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 14px; }
+  .tab { cursor:pointer; background:var(--panel2); color:var(--mut); border:1px solid var(--line); border-radius:999px; padding:5px 12px; font-size:12px; font-weight:600; }
+  .tab.active { background:var(--accent); color:#06131d; border-color:var(--accent); }
+  .grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); }
+  .item { background:#0f1620; border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .meta { display:flex; justify-content:space-between; font-size:11px; color:var(--mut); margin-bottom:5px; }
+  .badge { background:var(--panel2); border:1px solid var(--line); border-radius:4px; padding:1px 6px; color:var(--amber); font-weight:700; }
+  .item a { color:var(--txt); text-decoration:none; font-weight:600; font-size:14px; display:block; margin-bottom:6px; }
+  .item a:hover { color:var(--blue); }
+  .sum { font-size:12px; color:#9fb2c7; }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:10px; }
+  th, td { border-bottom:1px solid var(--line); padding:8px 10px; text-align:right; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--mut); font-weight:600; }
+  .dash { display:grid; gap:14px; grid-template-columns:minmax(0,1fr) 280px; align-items:start; }
+  @media (max-width:860px) { .dash { grid-template-columns:1fr; } }
+  .one-line { display:flex; align-items:center; gap:8px; padding:7px 10px; background:#0f1620; border:1px solid var(--line); border-radius:8px; text-decoration:none; color:var(--txt); font-size:13px; transition:border-color .15s, background .15s; }
+  .one-line:hover { border-color:var(--blue); background:#141e2c; }
+  .one-line .ol-txt { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; flex:1; }
+  .one-line .ol-mean { color:#8aa0b6; font-size:12px; margin-left:6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>🔥 LPG 뉴스 브리핑</h1>
+      <span id="gen-at" style="font-size:11px;color:var(--mut);"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div id="headline" style="font-size:17px;font-weight:700;margin-bottom:4px;"></div>
+    <div id="summary" style="font-size:13px;color:#9fb2c7;margin-bottom:14px;"></div>
+    <div class="dash">
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--txt);margin-bottom:8px;">📌 중요 LPG 기사 5선</div>
+        <div id="top-articles" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+      <div id="chart-box" style="background:#0f1620;border:1px solid var(--line);border-radius:10px;padding:12px 14px;"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <b style="font-size:14px;">📰 전체 필터링 기사 (<span id="art-cnt">0</span>건)</b>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="articles"></div>
+  </div>
+</div>
+<script>
+const DATA = {"generated_at": "2027-01-03 01:00", "llm": {"headline": "LPG 수입가격 5개월 연속 상승 후 하락 전환, 부탄 판매부과금 면제 연장 및 LPG 배관망 사업 10년 명암 등 업계 핵심 이슈 집중", "summary": "전남광주 프로판·부탄 가격은 26.10.4주(프로판 1821.94원/부탄 2106.31원)에서 26.11.1주 이후 프로판 약 1891원, 부탄 약 2147원으로 상승 후 동결되며 안정세를 보였다. 업계는 수입가격 인하 전환, 부탄 판매부과금 면제 연장, LPG배관망 사업의 양면성 등 유통·정책 변수가 복합적으로 걸맞은 시기다.", "top_articles": [{"index": 2, "category": "LPG 유통", "source": "가스신문", "title": "1월 LPG수입가격 톤당 평균 35달러 인하", "link": "https://www.gasnews.com/news/articleView.html?idxno=128441", "meaning": "8월부터 이어진 5개월 연속 LPG 수입가격 상승이 1월에 처음으로 하락 전환하면서, 국내 공급업체의 원가 부담 완화와 소비자 가격 인하 가능성이 열렸다. 국제유가 약세에 기인한 것으로, 향후 유통 마진 구조에도 영향을 미칠 전망이다."}, {"index": 6, "category": "LPG 안전", "source": "가스신문", "title": "[기획] 명암 엇갈린 LPG배관망 사업 LPG배관망 10년, 에너지복지 좋지만 판매업계는 고사 위기", "link": "https://www.gasnews.com/news/articleView.html?idxno=128420", "meaning": "LPG배관망 사업이 10년을 넘어서며 농어촌 에너지 복지 효과와 달리 기존 LPG판매업소의 매출 급감·생존 위기라는 그늘이 드러나고 있다. 배관망 확산과 개별 판매업체 간 이해관계 충돌이 업계 구조 재편의 핵심 쟁점으로 부상했다."}, {"index": 11, "category": "LPG 유통", "source": "가스신문", "title": "LPG(부탄) 판매부과금 면제 2개월 연장 확정", "link": "https://www.gasnews.com/news/articleView.html?idxno=128413", "meaning": "정부가 수송용 부탄 판매부과금 면제를 기존 종료일(2026.12.31)에서 2027년 2월 28일까지 연장 확정하면서, 농촌·도서 지역 LPG 유통업체와 소비자 모두에게 가격 부담 완화가 추가적으로 보장됐다."}, {"index": 12, "category": "LPG 일반", "source": "i-gas저널", "title": "[Zoom In]내년 1분기까지 LNG·LPG 할당관세 0% 유지", "link": "https://www.igasnet.com/news/articleView.html?idxno=30961", "meaning": "정부가 내년 1분기까지 LPG 및 LNG에 대한 할당관세 0%를 유지하기로 결정하면서, 수입 원가 절감 효과가 단기적으로 지속된다. 반도체·자동차 부품 등 산업 원료와 연계된 에너지 비용 안정에도 기여한다."}, {"index": 3, "category": "LPG 안전", "source": "가스신문", "title": "[인터뷰] 더불어민주당 오세희 의원 “용기사업자 보호·에너지복지, 균형 필요”", "link": "https://www.gasnews.com/news/articleView.html?idxno=128421", "meaning": "더불어민주당 오세희 의원이 LPG판매업소의 안전의무 부담과 용기사업자 보호, 에너지복지 간 균형을 강조하면서, 규제 정책 설계 시 지역별 연료 소외 문제와 LPG 유통 인프라의 역할을 재검토해야 한다는 정치적 메시지가 제시됐다."}]}, "llm_usage": [{"purpose": "기사 선별·요약", "model": "Qwen4-35B-A3B", "via": "runner"}], "opinet": {"source_url": "https://www.opinet.co.kr/user/dopcsavsel/dopCsAvselSelect.do", "region": "전남광주", "unit": "원/kg", "latest_ww": "2026125", "weeks": [{"week": "26.10.4주", "propane": 1821.94, "butane": 2106.31}, {"week": "26.11.1주", "propane": 1890.9, "butane": 2146.38}, {"week": "26.11.2주", "propane": 1890.9, "butane": 2146.38}, {"week": "26.11.3주", "propane": 1890.9, "butane": 2146.38}, {"week": "26.11.4주", "propane": 1890.9, "butane": 2146.38}, {"week": "26.12.1주", "propane": 1891.81, "butane": 2147.0}, {"week": "26.12.2주", "propane": 1891.81, "butane": 2147.0}, {"week": "26.12.3주", "propane": 1891.81, "butane": 2147.0}, {"week": "26.12.4주", "propane": 1891.81, "butane": 2147.0}, {"week": "26.12.5주", "propane": 1891.81, "butane": 2147.0}]}, "articles": [{"source": "가스신문", "category": "LPG 안전", "title": "[신년 인터뷰] 한국가스공사 홍의락 사장 “에너지 공공성 지키며 대한민국 에너지 경쟁력 높일 것”", "link": "https://www.gasnews.com/news/articleView.html?idxno=128422", "summary": "[가스신문 = 유재준 기자] △취임 후 다섯 달 동안 ‘가스는 전기다’라는 경영철학을 제시하셨습니다. 2027년 새해를 맞아 가스산업에 던지는 한 해의 키워드는 무엇이며, 그 이유는 무엇입니까? -2027년의 키워드를 두 가지로 꼽겠습니다. 하나는 ‘연결’이고, 다른 하나는 ‘균형’입니다. 연결이 새로운 가치를 만들어내는 방식이라면, 균형은 변화하는 에너지 환경 속에서 우리가 지켜야 할 원칙입니다. 먼저 ‘연결’입니다. 저는 취임하면서 대한민국 에너지의 미래를 ", "pub_date": "2027-01-01 09:00:00"}, {"source": "가스신문", "category": "LPG 유통", "title": "1월 LPG수입가격 톤당 평균 35달러 인하", "link": "https://www.gasnews.com/news/articleView.html?idxno=128441", "summary": "1월 LPG수입가격이 5개월 연속 상승세를 멈추고 인하됐다. [가스신문 = 김재형 기자] 지난 8월부터 5개월 연속 오르던 LPG수입가격이 새해 1월 하락세로 돌아섰다. 최근 국제유가가 약세를 보인 영향으로 풀이된다. 사우디 아람코는 1월 LPG수입가격을 프로판은 톤당 700달러, 부탄은 톤당 750달러로 결정했다고 E1과 SK가스에 통보했다. 전월 대비 프로판은 30달러, 부탄은 40달러 내려 평균 35달러 인하된 것이다. LPG수입가격은 지난 8월 프로판 6", "pub_date": "2026-12-31 17:13:11"}, {"source": "가스신문", "category": "LPG 안전", "title": "[인터뷰] 더불어민주당 오세희 의원 “용기사업자 보호·에너지복지, 균형 필요”", "link": "https://www.gasnews.com/news/articleView.html?idxno=128421", "summary": "[가스신문 = 김재형 기자] “농어촌과 도서·산간 등 도시가스가 들어오지 않는 에너지 소외지역에서 LPG판매업소 대표들은 오랫동안 가정과 가게에 필수 연료를 공급하고, 가스시설 점검과 유지·보수 등 주민의 생명과 안전을 지켜왔습니다. 에너지복지 정책은 분명 중요하지만, 그 과정에서 기존 LPG판매사업자들이 겪는 어려움도 함께 살펴야 합니다.” 도시가스 보급 확대와 LPG배관망 구축사업이 속도를 내면서 LPG판매업계의 위기감이 커지고 있다. 산업통상자원중소벤처기업", "pub_date": "2026-12-31 16:05:00"}, {"source": "가스신문", "category": "LPG 안전", "title": "2027 기관 및 단체장 신년인사", "link": "https://www.gasnews.com/news/articleView.html?idxno=128412", "summary": "에너지 플랫폼 기업으로 도약 한국가스공사 홍의락 사장 희망찬 2027년 정미년(丁未年) 새해가 밝았습니다. 새해를 맞아 대한민국 에너지 산업의 발전을 위해 현장에서 노고를 아끼지 않으시는 모든 분께 건강과 행복이 가득하기를 기원합니다. 따뜻한 열정과 화합을 상징하는 ‘붉은 양의 해’처럼, 올 한 해가 서로를 향한 신뢰 속에서 함께 도약하는 뜻깊은 해가 되기를 소망합니다. 지난 2026년은 글로벌 에너지 질서가 근본적으로 재편되는 전환점이었습니다. 지정학적 갈등과", "pub_date": "2026-12-31 15:40:00"}, {"source": "가스신문", "category": "LPG 안전", "title": "[인터뷰] 제11대 가스신문 명예기자단 임태원 단장 “역동적이고 내실 있는 명예기자단 만들 터”", "link": "https://www.gasnews.com/news/articleView.html?idxno=128418", "summary": "[가스신문 = 박귀철 기자] “오랜 역사와 전통을 자랑하는 가스신문 명예기자단의 신임 단장이라는 중책을 맡게 되어 무거운 책임감을 느낍니다. 급변하는 에너지 환경 속에서 전국 각지의 생생한 현장 목소리를 담아내는 가교역할을 충실히 수행할 것입니다. 선배 명예기자들의 경륜과 후배 기자들의 패기를 하나로 모아, 더욱 역동적이고 내실 있는 명예기자단을 만들어가겠습니다.” 올해부터 35년 전통의 가스신문 명예기자단(독자위원회)을 2년간 이끌 임태원 단장(지엠시글로벌 대", "pub_date": "2026-12-31 15:30:00"}, {"source": "가스신문", "category": "LPG 안전", "title": "[기획] 명암 엇갈린 LPG배관망 사업 LPG배관망 10년, 에너지복지 좋지만 판매업계는 고사 위기", "link": "https://www.gasnews.com/news/articleView.html?idxno=128420", "summary": "LPG배관망을 시공하고 있는 현장 모습. [가스신문 = 김재형 기자] 도시가스가 공급되지 않는 농어촌 지역의 연료비 부담을 덜기 위해 시작된 LPG배관망 사업이 10년을 넘겼다. 주민들은 더 싸고 편리하게 가스를 쓰게 됐지만, 그 마을에 수십 년간 LPG를 공급해 온 LPG판매사업자들은 보상 한 푼 없이 생업을 잃고 있다. 에너지복지를 위해 LPG배관망 사업은 큰 역할을 하고 있으나 이로 인해 LPG판매사업자들은 생존의 위협을 받고 있는 것이다. LPG배관망 사", "pub_date": "2026-12-31 15:25:00"}, {"source": "가스신문", "category": "LPG 유통", "title": "[탐방] 유틸리티글로벌 버려지는 산업가스에서 청정수소 생산…H2Gen® 플랫폼 관심", "link": "https://www.gasnews.com/news/articleView.html?idxno=128427", "summary": "미국 휴스턴에 설치 후 가동 중인 H2Gen®. [가스신문 = 한상원 기자] 현재 국내 수소 생산은 크게 석유화학 공정 등에서 발생하는 부생수소를 활용하는 방식과 천연가스 등을 개질해 수소를 추출하는 방식, 재생에너지 전력을 이용해 물을 분해하는 수전해 방식으로 나뉜다. 하지만 기존 생산 방식과 다른 접근으로 수소를 만드는 기술도 등장했다. 외부 전력을 직접 투입하는 대신 산업가스에 남아 있는 화학에너지를 활용해 물을 분해하고, 수소와 고농도 이산화탄소를 동시에", "pub_date": "2026-12-31 15:20:00"}, {"source": "가스신문", "category": "LPG 안전", "title": "2027년 가스관련 단체 및 기업 창립기념일", "link": "https://www.gasnews.com/news/articleView.html?idxno=128433", "summary": "1월 △1일=MS가스/비티에스/비아이산업/한국유수압 △2일=선도산업/미코파워/테스토코리아 △3일=대경엠엔아이/삼화미터텍 △4일=울트라테크 △5일=크리오스/하이어스 △6일=군산도시가스/S-OIL/미코파워 △11일=한국유수압 △12일=한국LPG벌크협동조합 △13일=에이피그린 △15일=동화산업 △17일=대명아이티 △19일=에어리퀴드코리아 △20일=신아금속플렉시블 △21일=준명코엔텍/수국/인천그린에너지 △22일=린나이코리아 △26일=부-스타/케이퓨얼셀 △27일=현진티엔", "pub_date": "2026-12-31 15:05:00"}, {"source": "가스신문", "category": "LPG 유통", "title": "12월 31일 입찰정보", "link": "https://www.gasnews.com/news/articleView.html?idxno=128440", "summary": "▣ 인천석남 어울림센터 및 거북이기지 행복주택 가스시설공사 발주처 : 한국토지주택공사 입 찰 : 2027년 1월 12일 13:00 ▣ 2027년 화도정수장 정수처리용 고압가스 구입(단가계약) 발주처 : 경기도 남양주시 상하수도관리센터 입 찰 : 2027년 1월 6일 11:00 ▣ 남원시 과리마을 LPG배관망 구축사업 공급사업자 선정 발주처 : (재)한국엘피지사업관리원 입 찰 : 2027년 1월 8일 17:00 ▣ 질소 발생기 발주처 : 전남대학교 산학협력단 입 ", "pub_date": "2026-12-31 14:00:00"}, {"source": "가스신문", "category": "LPG 안전", "title": "E1, 1월 국내 LPG가격 동결", "link": "https://www.gasnews.com/news/articleView.html?idxno=128419", "summary": "E1은 1월 국내 LPG가격을 동결했다. [가스신문 = 김재형 기자] E1이 1월 국내 LPG 공급가격을 동결했다. 국제 LPG가격이 5개월 연속 인상되는 등 원가 부담이 이어지고 있지만, 동절기 난방 수요 증가와 소비자 연료비 부담 등을 고려해 가격을 유지하기로 했다. 여기에 수송용 부탄 판매부과금 면제 조치도 2개월 연장되면서 LPG 소비자의 비용 부담 완화 효과가 이어질 전망이다. E1은 1월 국내 LPG 공급가격을 종전과 같은 수준으로 유지한다고 밝혔다.", "pub_date": "2026-12-30 13:59:00"}, {"source": "가스신문", "category": "LPG 유통", "title": "LPG(부탄) 판매부과금 면제 2개월 연장 확정", "link": "https://www.gasnews.com/news/articleView.html?idxno=128413", "summary": "정부는 수송용 부탄의 판매부과금의 면제를 내년 2월까지 연장키로 했다. [가스신문 = 김재형 기자] 정부가 액화석유가스(LPG) 부탄에 대한 판매부과금 한시적 면제 조치를 2027년 2월 28일까지 연장했다. 당초 2026년 12월 31일 종료될 예정이었으나, 동절기 서민과 영세자영업자의 에너지 비용 부담을 덜어주기 위해 두 달 더 연장한 것이다. 산업통상부는 12월 30일 이 같은 내용을 담은 '석유 및 석유대체연료 사업법 시행령 일부개정령'(대통령령 제370", "pub_date": "2026-12-30 13:53:00"}, {"source": "i-gas저널", "category": "LPG 일반", "title": "[Zoom In]내년 1분기까지 LNG·LPG 할당관세 0% 유지", "link": "https://www.igasnet.com/news/articleView.html?idxno=30961", "summary": "정부, ‘할당관세 제도 개선안’ 발표정부가 내년 반도체·자동차 부품과 에너지·식품 원료 등 88개 품목에 할당관세를 적용해 수입 부담을 낮춘다. 이 중 액화석유가스(LPG), LPG 제조용 원유와 발전용 및 도시가스용 액화천연가스(LNG)에 대한 할당관세 0% 적용을 내년 1분기까지 이어가며 에너지 비용 부담 완화에 나선다.정부는 지난 12월 2일 이형일 부총리 겸 재정경제부 장관 주재로 비상경제장관회의를 열고 이 같은 내용을 담은 ‘2027년 정기 탄력관세 운", "pub_date": "2026-12-31 08:19:09"}, {"source": "i-gas저널", "category": "LPG 안전", "title": "가스안전公, 2026년도 안전대책협의회 개최", "link": "https://www.igasnet.com/news/articleView.html?idxno=30954", "summary": "한국가스안전공사(사장 박경국)는 10일 본사 대회의실에서 2027년도 가스사고 예방 종합대책 수립을 위한 안전대책협의회를 개최하였다.안전대책협의회는 가스사고 예방을 위한 안전대책을 체계적으로 추진하기 위한 의결기구로, 사장이 위원장을 맡고 있다.이번 협의회는 2026년 한 해 동안 추진한 가스사고 예방 종합대책의 성과를 점검하고, 내년도 대책의 추진 방향을 설정하는 데 초점을 뒀다.올해의 주요 성과로는 LPG 배관망시설의 굴착공사 사고를 예방하기 위한 ‘LPG ", "pub_date": "2026-12-23 16:59:41"}, {"source": "i-gas저널", "category": "LPG 유통", "title": "[Zoom In ]제주, 2035년 재생에너지 100% 시대 열린다", "link": "https://www.igasnet.com/news/articleView.html?idxno=30947", "summary": "재생에너지 중심 전력체계 구축 본격화제주도가 화석연료 의존도를 줄이고 탄소중립에 다가가는 에너지 대전환에 나선다. 특히 오는 2035년까지 현재 30% 수준인 재생에너지 비중을 100%까지 끌어올려 재생에너지 중심의 전력공급체계를 구축한다.기후에너지환경부(장관 김성환)와 제주특별자치도(도지사 위성곤)는 지난 11월 26일 헤리티크 제주스칼라홀(제주 오등동 소재)에서 ‘2035 제주 탄소중립 비전 선포식’을 개최하고 ‘탄소중립섬, 녹색문명을 선도하는 제주’ 구현을", "pub_date": "2026-12-17 09:10:00"}, {"source": "i-gas저널", "category": "LPG 안전", "title": "가스안전公 대전광역본부·씨엔씨티에너지, 캠핑장 CO중독 예방 나서", "link": "https://www.igasnet.com/news/articleView.html?idxno=30943", "summary": "한국가스안전공사 대전광역본부(본부장 이종대)는 27일 씨엔씨티에너지와 합동으로 상소오토캠핑장에서 일산화탄소(CO) 경보기 보급 및 가스안전 캠페인을 실시했다고 밝혔다.이번 캠페인은 기온 하강으로 난방기 및 가스용품 사용이 늘어남에 따라 CO중독, 부탄캔 폭발 등 캠핑장에서 발생하는 주요 가스사고를 예방하기 위해 마련됐다.한국가스안전공사에 따르면 최근 3년간(2023~2025년) 발생한 일산화탄소 중독사고는 총 16건이며, 이 중 11월부터 이듬해 3월까지 발생한", "pub_date": "2026-12-07 17:27:30"}, {"source": "투데이에너지", "category": "LPG 유통", "title": "석유공사, 우수 혁신기업 성장 · 발전 지원", "link": "https://www.todayenergy.kr/news/articleView.html?idxno=307802", "summary": "석유공사가 운영·관리하는 오피넷 API 홍보 이미지 컷/한국석유공사 제공 [투데이에너지 신영균 기자] 한국석유공사가 우수 혁신기업이 성장·발전할 수 있도록 지원하며 이들과 협력을 확대하고 있다. 이를 위해 석유공사는 우수 혁신기업에 '오피넷' 유가 정보를 무상으로 지원한다고 지난달 30일 밝혔다. 이에 석유공사는 '오피넷' 제휴사인 ㈜인포카·㈜카택스와 ‘오피넷 서비스 상생 협력 협약’을 체결했다. 두 회사는 올해 우수 혁신기업 제휴사로 선정돼 '오피넷' 유가 정", "pub_date": "2027-01-01 19:43:24"}, {"source": "투데이에너지", "category": "LPG 안전", "title": "가스안전공사, 연말연시 가스 사고 예방 전념", "link": "https://www.todayenergy.kr/news/articleView.html?idxno=307800", "summary": "조영원 가스안전공사 부사장(왼쪽)이 2026년 마지막 날 경기도 파주 LPG 충전소에서 연말 현장 안전점검을 실시하고 있다./한국가스안전공사 제공 [투데이에너지 신영균 기자] 한국가스안전공사가 연말연시 가스 사고 예방에 집중하고 있다. 이를 위해 박경국 사장 등 경영진이 현장 안전점검을 실시하고 있다. 2026년 마지막 날인 31일에는 조영원 가스안전공사 부사장이 경기도 파주에서 영업 중인 LPG 충전소에서 연말 현장 안전점검을 실시했다. 조영원 가스안전공사 부", "pub_date": "2027-01-01 16:11:33"}, {"source": "투데이에너지", "category": "LPG 안전", "title": "[인터뷰] 소동욱 한국서부발전 전 풍력사업실장", "link": "https://www.todayenergy.kr/news/articleView.html?idxno=307785", "summary": "소동욱 한국서부발전 전 풍력사업실장이 본지와 인터뷰를 하고 있다. /이종수 기자 [투데이에너지 이종수 기자] 한국서부발전은 ‘KOWEPO Vision 2040’을 통해 재생에너지 설비용량을 2030년 3.9GW, 2040년 13.9GW까지 확보한다는 목표를 세웠다. 보유한 석탄화력 11기 중 지난 2025년 말 문을 닫은 태안 1호기를 포함해 8기를 2037년까지 순차적으로 폐지할 예정인 만큼, 그 빈자리를 재생에너지로 채우는 것이 가장 중요한 과제이다. 소동욱", "pub_date": "2027-01-01 01:30:00"}, {"source": "투데이에너지", "category": "LPG 안전", "title": "[기획] 2027년 달라지는 에너지·환경 제도와 법률", "link": "https://www.todayenergy.kr/news/articleView.html?idxno=307638", "summary": "[투데이에너지 장재진 기자] 2027년 시행되는 에너지·환경 분야의 주요 제도는 개정 ’재생에너지법‘ 하위법령 및 고시(계약시장 전환), 개정 ’전기사업법 시행규칙‘(소규모 용량 변경 신고제), ’석유 및 석유대체연료 사업법 시행령‘(부탄 부과금 면제 연장) 등 구체적인 하위 규정과 행정예고안을 통해 실행된다. 재생에너지 공급의무화제도(RPS)의 계약시장 전면 전환, 원전 정부승인차액계약(CfD) 시행, LPG 판매부과금 면제 연장 등 에너지·환경 전 분야의 핵", "pub_date": "2027-01-01 00:05:00"}, {"source": "에너지신문", "category": "LPG 유통", "title": "5개월 올랐던 국제LPG가격, 2027년 1월에는 인하 ‘출발’", "link": "https://www.energy-news.co.kr/news/articleView.html?idxno=231102", "summary": "[에너지신문] 지난 8월부터 12월까지 5개월동안 인상 행진을 거듭했던 국제LPG가격이 2027년 1월에는 인하하는 모습으로 정미년을 시작하게 됐다. 국제기구를 비롯 주요 기관들이 중동발 전쟁 여파로 크게 올랐던 국제유가가 공급과잉 현상에 하락세를 보일 것으로 전망함에 따라 국제LPG가격도 영향을 받은 모습으로 풀이된다. 이에 국제유가도 하락세를 보이고 국제LPG가격도 당초 50~60달러 인하될 것으로 전망됐지만 사우디의 공식 발표에서는 인하폭이 15~25달러 ", "pub_date": "2026-12-31 17:26:45"}, {"source": "대한LPG협회", "category": "LPG 유통", "title": "경유·등유·중유·LPG 등 면세유 431억원 지원…내년 1~3월 사용분", "link": "https://www.klpg.or.kr/html/dh_board/views/5300", "summary": "페이스북(으)로 기사보내기 트위터(으)로 기사보내기 카카오톡(으)로 기사보내기 네이버밴드(으)로 기사보내기 네이버블로그(으)로 기사보내기 URL복사(으)로 기사보내기 이메일(으)로 기사보내기 다른 공유 찾기 기사스크랩하기 유류비 부담 완화…내년 8월 전체 농업경영체로 지원 확대 ▲ 농식품부가 농업용 면세유 유가연동보조금을 내년 431억원 지원하기로 했다. 사진은 AI 생성 이미지. [에너지신문] 농림축산식품부가 국제 유가 불안에 따른 농업인의 유류비 부담을 줄이", "pub_date": "2026-12-30"}, {"source": "대한LPG협회", "category": "LPG 일반", "title": "캐나다, LPG 수출시설 대규모 확충…아시아 공급망 확대", "link": "https://www.klpg.or.kr/html/dh_board/views/5297", "summary": "아시아 LPG 수요 증가에 대응해 시장점유율 확대 추진 [이투뉴스] 캐나다 에너지기업 알타가스(AltaGas)와 네덜란드 에너지 저장시설 운영기업 로열 보팍(Royal Vopak)이 아시아 LPG 수요 증가에 대응하기 위해 대규모 수출시설 확충에 나선다. 에 따르면 양사는 캐나다 브리티시컬럼비아주 프린스루퍼트에 건설 중인 리들리 아일랜드 에너지 수출시설(REEF)의 추가 증설을 위한 5억 캐나다달러 규모의 투자를 최종 승인했다. 현재 하루 5만5000배럴 규모의", "pub_date": "2026-12-28"}, {"source": "대한LPG협회", "category": "LPG 유통", "title": "북미 LPG 수출 능력 월 130만톤 확대…내년 세계 LPG공급량 7%↑", "link": "https://www.klpg.or.kr/html/dh_board/views/5296", "summary": "중·러·인도 등 PDH 시설 5곳 신규 가동…연 380만톤 프로판 수요↑ ▲ 내년 세계 LPG 공급량의 7% 증가 전망에 북미 중심으로 공급 인프라가 확충될 것이라는 기대다. [에너지신문] 내년 세계 LPG 공급량이 올해에 비해 7% 증가할 것으로 전망되며 글로벌 LPG 공급망과 관련 인프라 투자가 확대될 것으로 예상됐다. 북미를 중심으로 수출터미널 증설이 이어지는 가운데 석유화학용 LPG 수요 증가와 운반선·저장시설 확충이 맞물리면서 국제 LPG시장 공급 및 ", "pub_date": "2026-12-28"}, {"source": "대한LPG협회", "category": "LPG 안전", "title": "휘발유보다 싸지만…기아 K8 LPG 탈 만 할까", "link": "https://www.klpg.or.kr/html/dh_board/views/5293", "summary": "저렴한 연료비에 준수한 주행 성능 연비·자동차세 따지면 경제성은 제한적 더 뉴 K8 LPG. 기아 제공 미국·이란 전쟁이 장기화하면서 서울 지역 평균 휘발유 가격이 리터당 1800원대 후반을 유지하고 있다. 기름값 부담이 줄지 않으면서 대형 세단이나 스포츠유틸리티차(SUV)는 연료를 가득 채우는 데만 10만원 안팎이 든다. 고유가가 이어지는 가운데 전기차와 하이브리드차의 신차 등록 비중도 절반을 넘어섰다. 11월 국내 신차 등록 기준 전기차 비중은 22.5%, ", "pub_date": "2026-12-19"}, {"source": "대한LPG협회", "category": "LPG 유통", "title": "LPG업계, 발전·해외로 눈돌린다", "link": "https://www.klpg.or.kr/html/dh_board/views/5292", "summary": "수송용 수요 반등에도 석화용 8.8% 감소 SK가스, 북미 가스전·AI데이터센터 사업 검토 E1, LNG 발전·집단에너지·해외 공급사업 확대 서울 시내의 한 LPG충전소 모습. 사진=뉴스1 [파이낸셜뉴스]국내 액화석유가스(LPG)업계가 발전과 해외시장으로 사업 영역을 넓히고 있다. 수송용 LPG 수요가 최근 반등했지만 전기차·하이브리드차 보급 확대에 따른 장기적인 수요 감소 압력이 여전한 데다 석유화학산업 불황까지 겹치면서다. 국내 LPG 수입사인 SK가스와 E", "pub_date": "2026-12-18"}, {"source": "대한LPG협회", "category": "LPG 안전", "title": "[2026 결산 - LPG 분야] 1톤 LPG트럭 안착, 용기검사비 등 지원", "link": "https://www.klpg.or.kr/html/dh_board/views/5286", "summary": "1톤 LPG트럭이 시장에 안착하면서 수송용 부탄시장을 이끌고 있으나 추가적인 정책지원도 필요한 시점이다. [가스신문 = 김재형 기자] 2026년 LPG산업은 전동화와 도시가스·LPG배관망 확대라는 거센 구조 변화 속에서 산업의 지속 가능성과 현장 안전 체계를 동시에 시험받은 한 해였다. LPG 소형저장탱크 품질 논란을 계기로 안전밸브 분출량 산정기준 신설과 적정 재검사 수수료 논의 등 제도 정비가 속도를 냈다. 아울러 배관망 확충 과정에서의 영세 판매업계 상생 ", "pub_date": "2026-12-16"}, {"source": "대한LPG협회", "category": "LPG 일반", "title": "한화오션, 중형 가스운반선 시장 재진입…LPG 이중연료 엔진", "link": "https://www.klpg.or.kr/html/dh_board/views/5285", "summary": "4만 5천㎥급 중형 가스운반선 2척 수주 LPG·암모니아·염화비닐모노머 운송 가능 한화오션이 2004년 3만 8천㎥급 중형 가스운반선을 수주한 이래 22년 만에 중형 가스운반선 시장에 재진입한다. 한화오션 제공 한화오션이 2004년 3만 8천㎥급 중형 가스운반선을 수주한 이래 22년 만에 중형 가스운반선 시장에 재진입한다고 16일 밝혔다. 한화오션은 전날 아시아 지역 선주로부터 4만 5천㎥급 중형 가스운반선(MGC) 2척을 수주했다. 이들 선박은 거제사업장에서 ", "pub_date": "2026-12-16"}, {"source": "대한LPG협회", "category": "LPG 안전", "title": "[울릉도 르네상스] 장작불에서 LPG 배관망까지…울릉도의 에너지 혁명", "link": "https://www.klpg.or.kr/html/dh_board/views/5287", "summary": "액화석유가스(LPG) 저장소에 가스 주입을 하는 직원들과 함께한 남한권 울릉군수. /홍상표 에세이스트 천혜의 자연환경 속에서 섬이라는 한계를 극복하며 변화와 발전을 거듭해 온 울릉도. 홍상표 에세이스트의 기고 '울릉도 르네상스-과거와 현재, 그리고 미래' 코너에서는 과거 울릉도 주민들의 삶과 역사적 발자취를 되짚어보고, 교통·에너지·관광·경제·생활 인프라 등 현재 진행 중인 변화와 발전상을 조명한다. 울릉도의 어제와 오늘을 통해 더 나은 내일과 새로운 도약의 미", "pub_date": "2026-12-13"}, {"source": "대한LPG협회", "category": "LPG 안전", "title": "정부, 내년 1분기까지 LNG·LPG 할당관세 0% 유지", "link": "https://www.klpg.or.kr/html/dh_board/views/5278", "summary": "에너지 비용 부담 완화 정부는 LPG와 LNG 등에 대한 할당관세 0% 적용을 내년 1분기까지 이어가기로 했다. [가스신문 = 김재형 기자] 정부는 액화석유가스(LPG), LPG 제조용 원유와 발전용 및 도시가스용 액화천연가스(LNG)에 대한 할당관세 0% 적용을 내년 1분기까지 이어가며 에너지 비용 부담 완화에 나선다. 정부는 12월 2일 비상경제장관회의를 열고 이 같은 내용을 담은 ‘2027년 정기 탄력관세 운용계획’과 할당관세 제도개선안을 발표했다. 앞서 ", "pub_date": "2026-12-02"}, {"source": "대한LPG협회", "category": "LPG 용기", "title": "美 재생 LPG(프로판), 수송용 넘어 난방·발전시장 확대 주목", "link": "https://www.klpg.or.kr/html/dh_board/views/5277", "summary": "페이스북(으)로 기사보내기 트위터(으)로 기사보내기 카카오톡(으)로 기사보내기 네이버밴드(으)로 기사보내기 네이버블로그(으)로 기사보내기 URL복사(으)로 기사보내기 이메일(으)로 기사보내기 다른 공유 찾기 기사스크랩하기 재생 디젤·SAF 생산 확대에 공급 증가 기대…수요처 다변화 ‘과제’ ▲ 바이오연료가 저장된 용기의 모습. [에너지신문] 미국에서 재생 LPG(프로판)를 도입하는 운송기관이 등장하면서 수송용 중심의 시장이 난방과 발전 분야로 확대될 수 있을지 ", "pub_date": "2026-11-26"}, {"source": "대한LPG협회", "category": "LPG 유통", "title": "LPG 사용 비율 '제주 41.8%' 전국 최고", "link": "https://www.klpg.or.kr/html/dh_board/views/5271", "summary": "서울, 도시가스 99.6% · LPG 0% 국가데이터처 '2025 인구주택 총조사' 결과 LPG 충전소에 소형저장탱크가 용량별로 정렬해 있다./신영균 기자 [투데이에너지 신영균 기자] 지난해 기준으로 시도별 '개별 난방 방식'에서 제주 지역은 LPG 사용 비율이 41.8%로 전국 최고를 기록한 것으로 나타났다. 반면 서울은 LPG 난방 비율이 0%로 전국 최저를 기록했다. 서울은 도시가스 비율이 99.6%, 기름이 0.1%, 전기가 0.2%인 것으로 드러났다. ", "pub_date": "2026-11-26"}, {"source": "대한LPG협회", "category": "LPG 안전", "title": "LPG人 한마당 ‘제21회 LPG의 날’ 성료…유공자 22명 수상", "link": "https://www.klpg.or.kr/html/dh_board/views/5265", "summary": "국회 산업통상委 위원장표창 7점, 산업부장관표창 15점 에너지안보 차원의 LPG 역할 재조명 및 지속성장 다짐 계락 한국LPG산업협회장이 개회사를 통해 주요 에너지원으로서 LPG의 역할을 강조하며 LPG산업의 지속성장을 위한 각오를 다지고 있다. LPG산업 발전과 안전관리에 공헌한 유공자들이 수상의 영예를 안았다. [이투뉴스] LPG인들의 화합과 지속성장을 다짐하는 한마당인 ‘제21회 LPG의 날’ 행사가 24일 서울 강남구 리베라호텔에서 성황리에 개최됐다. L", "pub_date": "2026-11-24"}, {"source": "대한LPG협회", "category": "LPG 유통", "title": "[기고] LPG 화물차 보조금, 현실 맞게 부활해야", "link": "https://www.klpg.or.kr/html/dh_board/views/5263", "summary": "조인석 부산개인용달화물자동차운송사업협회 이사장 부산의 골목과 전통시장, 항만과 공단을 누비는 1t 용달 화물차는 시민의 일상을 지탱하는 작은 물류망이다. 새벽 5시, 낡은 경유 트럭의 시동을 걸고 하루 일터로 향하는 사람들이 있다. 이들의 상당수는 평균 연령 60대 중반의 1인 영세 사업자다. 평생 운전대를 잡고 생계를 이어온 이들이 지금 차량 교체라는 현실 앞에서 막막한 상황에 놓였다. 탄소중립 정책에 따라 1t 경유 화물차 생산이 중단되면서 선택지는 전기차와", "pub_date": "2026-11-19"}, {"source": "대한LPG협회", "category": "LPG 일반", "title": "HD현대·삼성重, LNG 운반선 릴레이 수주", "link": "https://www.klpg.or.kr/html/dh_board/views/5261", "summary": "HD한국조선해양, 4척 수주 삼성重 3000억대 선박 추가 국내 조선업계 양대 산맥인 HD한국조선해양과 삼성중공업이 가스운반선 수주를 추가하며 나란히 연간 수주 목표의 9부 능선을 넘어섰다. 액화천연가스(LNG)와 액화석유가스(LPG) 운반선 등 고부가 선박을 중심으로 일감을 확보하면서 4분기 호실적을 위한 순항을 이어갈 전망이다. HD현대의 조선 중간 지주사인 HD한국조선해양은 오세아니아 소재 선사와 LPG 운반선 4척에 대한 건조 계약을 체결했다고 16일 밝", "pub_date": "2026-11-16"}]};
+document.getElementById("gen-at").textContent = (DATA.generated_at || "") + ((DATA.llm_usage || []).length ? " · " + DATA.llm_usage.map(function (u) { return u.purpose + " " + u.model; }).join(" · ") : "");
+document.getElementById("headline").textContent = DATA.llm?.headline || "";
+document.getElementById("summary").textContent = DATA.llm?.summary || "";
+
+const topEl = document.getElementById("top-articles");
+(DATA.llm?.top_articles || []).forEach((a, idx) => {
+  const el = document.createElement(a.link ? "a" : "div");
+  el.className = "one-line";
+  if (a.link) {
+    el.href = a.link;
+    el.target = "_blank";
+    el.rel = "noopener";
+  }
+  el.title = (a.title || "") + (a.meaning ? " — " + a.meaning : "");
+  el.innerHTML = `<span class="badge" style="flex-shrink:0;">${a.category || "LPG"}</span>` +
+    `<span class="ol-txt"><b>${a.title || ""}</b><span class="ol-mean">— ${a.meaning || ""}</span></span>` +
+    `<span style="color:var(--blue);font-size:11px;flex-shrink:0;">↗</span>`;
+  topEl.appendChild(el);
+});
+
+// Compact dashboard 10-week chart inside main card
+const weeks = DATA.opinet?.weeks || [];
+const chartBox = document.getElementById("chart-box");
+if (weeks.length) {
+  const vals = weeks.flatMap(w => [w.propane, w.butane]).filter(v => typeof v === "number");
+  const minV = Math.floor((Math.min(...vals) - 10) / 10) * 10;
+  const maxV = Math.ceil((Math.max(...vals) + 10) / 10) * 10;
+  const W = 250, H = 96, padL = 34, padR = 8, padT = 10, padB = 18;
+  const xAt = i => padL + (weeks.length === 1 ? (W - padL - padR) / 2 : i * (W - padL - padR) / (weeks.length - 1));
+  const yAt = v => padT + (maxV - v) * (H - padT - padB) / Math.max(1, maxV - minV);
+  const pathFor = key => weeks.map((w, i) => w[key] != null ? `${i===0?'M':'L'}${xAt(i).toFixed(1)},${yAt(w[key]).toFixed(1)}` : "").join(" ");
+  const dotsFor = (key, col) => weeks.map((w, i) => w[key] != null ? `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(w[key]).toFixed(1)}" r="2.2" fill="${col}"><title>${w.week}: ${w[key]}원</title></circle>` : "").join("");
+  const grid = [0, 1].map(r => {
+    const v = minV + (maxV - minV) * r;
+    const y = yAt(v);
+    return `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#1f2b3a" stroke-dasharray="2,2"/><text x="${padL-4}" y="${y+3}" text-anchor="end" fill="#8aa0b6" font-size="8">${Math.round(v)}</text>`;
+  }).join("");
+  const labels = weeks.map((w, i) => (i === 0 || i === weeks.length - 1) ? `<text x="${xAt(i).toFixed(1)}" y="${H-4}" text-anchor="${i===0?'start':'end'}" fill="#8aa0b6" font-size="8">${w.week}</text>` : "").join("");
+  const lastW = weeks[weeks.length - 1] || {};
+  chartBox.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+    <b style="font-size:12px;">📊 전남·광주 10주 (원/kg)</b>
+    <a href="https://www.opinet.co.kr/user/dopcsavsel/dopCsAvselSelect.do" target="_blank" rel="noopener" style="font-size:11px;color:var(--blue);text-decoration:none;">오피넷 ↗</a>
+  </div>
+  <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
+    ${grid}${labels}
+    <path d="${pathFor('propane')}" fill="none" stroke="#37d39a" stroke-width="2"/>
+    <path d="${pathFor('butane')}" fill="none" stroke="#3aa0ff" stroke-width="2"/>
+    ${dotsFor('propane', '#37d39a')}${dotsFor('butane', '#3aa0ff')}
+  </svg>
+  <div style="display:flex;justify-content:space-between;font-size:11px;margin-top:6px;color:#9fb2c7;">
+    <span style="color:#37d39a;">● 프로판 ${lastW.propane ?? '-'}</span>
+    <span style="color:#3aa0ff;">● 부탄 ${lastW.butane ?? '-'}</span>
+  </div>`;
+}
+
+const cats = ["전체", "LPG 일반", "LPG 유통", "LPG 용기", "LPG 안전"];
+let activeCat = "전체";
+const tabsEl = document.getElementById("tabs");
+const artEl = document.getElementById("articles");
+function renderArticles() {
+  const list = (DATA.articles || []).filter(a => activeCat === "전체" || a.category === activeCat);
+  document.getElementById("art-cnt").textContent = list.length;
+  artEl.innerHTML = list.map(a => `<div class="item">
+    <div class="meta"><span>${a.source}</span><span class="badge">${a.category}</span></div>
+    <a href="${a.link}" target="_blank" rel="noopener">${a.title}</a>
+    <div class="sum">${a.summary || ""}</div>
+  </div>`).join("") || '<div class="sum">해당 카테고리의 기사가 없습니다.</div>';
+}
+cats.forEach(c => {
+  const b = document.createElement("button");
+  b.className = "tab" + (c === activeCat ? " active" : "");
+  b.textContent = c;
+  b.onclick = () => {
+    activeCat = c;
+    document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x.textContent === c));
+    renderArticles();
+  };
+  tabsEl.appendChild(b);
+});
+renderArticles();
+</script>
+</body>
+</html>
